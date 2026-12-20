@@ -157,7 +157,7 @@ export default function Home() {
       <Hero shops={shops} loading={loading} onOpenShop={openShopById} onSelectLevel={selectLevel} />
 
       <div ref={sectionRef}>
-        <nav aria-label="Directory sections" className="sticky top-16 z-30 border-b border-line bg-canvas/95 backdrop-blur supports-[backdrop-filter]:bg-canvas/85">
+        <nav aria-label="Directory sections" className="sticky top-16 z-30 border-b border-line bg-canvas/95 backdrop-blur-md supports-[backdrop-filter]:bg-canvas/80">
           <div className="shell no-scrollbar flex gap-0 overflow-x-auto px-1.5 sm:gap-1 sm:px-6 lg:px-8">
             {VIEWS.map((v) => {
               const active = v === view;
@@ -174,13 +174,13 @@ export default function Home() {
                   {counts[v] !== undefined && !loading && (
                     <span
                       className={`rounded-full px-1.5 text-xs leading-5 num ${
-                        active ? "bg-ink text-white" : "bg-ink/[0.07] text-ink-2"
+                        active ? "bg-navy text-white" : "bg-ink/[0.07] text-ink-2"
                       }`}
                     >
                       {counts[v]}
                     </span>
                   )}
-                  {active && <span aria-hidden="true" className="absolute inset-x-2 bottom-0 h-[3px] bg-signal sm:inset-x-3" />}
+                  {active && <span aria-hidden="true" className="absolute inset-x-2 bottom-0 h-[2px] bg-brass sm:inset-x-3" />}
                 </Link>
               );
             })}
@@ -189,7 +189,7 @@ export default function Home() {
 
         <section aria-labelledby="view-title" className="shell pt-8 sm:pt-10">
           <div className="mb-6">
-            <h2 id="view-title" className="text-3xl font-bold sm:text-4xl">
+            <h2 id="view-title" className="text-[2.1rem] font-[720] tracking-[-0.02em] sm:text-[2.75rem]">
               {VIEW_COPY[view].title}
             </h2>
             <p className="mt-1 text-ink-3">{VIEW_COPY[view].text}</p>
@@ -214,12 +214,12 @@ export default function Home() {
       {liveCompareCount > 0 && view !== "compare" && (
         <div className="pointer-events-none sticky bottom-4 z-30 mt-10">
           <div className="shell flex justify-end">
-            <div className="pointer-events-auto flex items-center gap-1 rounded-lg bg-ink p-1.5 pl-4 text-white shadow-lift">
-              <Columns3 className="h-4 w-4 text-signal" aria-hidden="true" />
+            <div className="pointer-events-auto flex items-center gap-1 rounded-[4px] bg-navy p-1.5 pl-4 text-white shadow-lift">
+              <Columns3 className="h-4 w-4 text-brass" aria-hidden="true" />
               <span className="mx-2 text-sm num">
                 {liveCompareCount} of {MAX_COMPARE} selected
               </span>
-              <Link to={{ hash: "#compare" }} className="btn btn-sm btn-signal">
+              <Link to={{ hash: "#compare" }} className="btn btn-sm btn-brass">
                 Compare
               </Link>
               <button

@@ -11,7 +11,7 @@ export default function DataNotice({ className = "" }) {
   const isSandbox = mode === "sandbox" || admin?.kind === "demo";
 
   return (
-    <div className={`border-b border-signal/60 bg-signal-soft ${className}`}>
+    <div className={`border-b border-brass/60 bg-brass-soft ${className}`}>
       <div className="shell flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-[0.8125rem] leading-snug text-ink">
         {isSandbox ? (
           <FlaskConical className="h-4 w-4 shrink-0" aria-hidden="true" />

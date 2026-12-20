@@ -223,7 +223,7 @@ export default function AdminLogin() {
           <ul className="mt-6 divide-y divide-line border-y border-line">
             {CONSOLE_TASKS.map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex gap-4 py-4">
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-plate bg-ink text-white">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-brass/60 bg-brass-soft text-brass-deep">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>

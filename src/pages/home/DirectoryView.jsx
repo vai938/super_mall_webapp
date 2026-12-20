@@ -27,7 +27,7 @@ function ShopRow({ shop, onOpen }) {
       <button
         type="button"
         onClick={() => onOpen(shop)}
-        className="group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-4 py-3.5 text-left transition-colors hover:bg-canvas/70 sm:grid-cols-[auto_minmax(0,1.4fr)_minmax(0,1fr)_9rem_auto] sm:px-5"
+        className="group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-4 py-3.5 text-left transition-colors hover:bg-white sm:grid-cols-[auto_minmax(0,1.4fr)_minmax(0,1fr)_9rem_auto] sm:px-5"
       >
         <UnitPlate unit={shop.shopNumber} level={shop.shopFloor} className="row-span-2 sm:row-span-1" />
         <span className="min-w-0">
@@ -53,7 +53,7 @@ function ShopCard({ shop, onOpen }) {
       <button
         type="button"
         onClick={() => onOpen(shop)}
-        className="flex w-full flex-col rounded-lg border border-line bg-surface p-5 text-left transition-[border-color,box-shadow] hover:border-ink/25 hover:shadow-panel"
+        className="flex w-full flex-col rounded-[4px] border border-line bg-surface p-5 text-left transition-[border-color,box-shadow,transform] duration-300 ease-weighted hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-panel"
       >
         <span className="flex items-center justify-between gap-3">
           <UnitPlate unit={shop.shopNumber} level={shop.shopFloor} />
@@ -184,7 +184,7 @@ export default function DirectoryView({ shops, onOpenShop }) {
               </button>
             ))}
           </div>
-          <div role="group" aria-label="Layout" className="flex rounded-md border border-line-strong p-0.5">
+          <div role="group" aria-label="Layout" className="flex rounded-[4px] border border-line-strong bg-white p-0.5">
             {[
               { key: "list", label: "List", icon: List },
               { key: "cards", label: "Cards", icon: LayoutGrid },
@@ -194,8 +194,8 @@ export default function DirectoryView({ shops, onOpenShop }) {
                 type="button"
                 aria-pressed={layout === key}
                 onClick={() => setLayout(key)}
-                className={`inline-flex h-8 items-center gap-1.5 rounded px-2.5 text-sm font-semibold transition-colors ${
-                  layout === key ? "bg-ink text-white" : "text-ink-2 hover:text-ink"
+                className={`inline-flex h-8 items-center gap-1.5 rounded-[3px] px-2.5 text-sm font-semibold transition-colors ${
+                  layout === key ? "bg-navy text-white" : "text-ink-2 hover:text-ink"
                 }`}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
@@ -246,16 +246,16 @@ export default function DirectoryView({ shops, onOpenShop }) {
           {groups.map((group) => (
             <section key={group.level ?? "all"} aria-labelledby={group.level ? `group-${group.level}` : undefined}>
               {group.level && (
-                <h3 id={`group-${group.level}`} className="mb-3 flex items-center gap-2.5 text-lg font-bold">
-                  <LevelMark level={group.level} />
+                <h3 id={`group-${group.level}`} className="mb-3 flex items-baseline gap-2.5 text-[1.35rem] font-[720]">
+                  <LevelMark level={group.level} className="self-center" />
                   {getLevel(group.level)?.name}
-                  <span className="hidden font-sans text-sm font-medium text-ink-3 sm:inline">
+                  <span className="hidden font-sans text-sm font-medium tracking-normal text-ink-3 sm:inline">
                     {getLevel(group.level)?.zone}
                   </span>
                 </h3>
               )}
               {layout === "list" ? (
-                <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
+                <ul className="divide-y divide-line overflow-hidden rounded-[4px] border border-line bg-surface">
                   {group.shops.map((shop) => (
                     <ShopRow key={shop.id} shop={shop} onOpen={onOpenShop} />
                   ))}

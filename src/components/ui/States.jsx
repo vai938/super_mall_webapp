@@ -17,12 +17,12 @@ export function LoadingRegion({ label = "Loading", children, className = "" }) {
 export function EmptyState({ icon: Icon, title, children, action, compact = false }) {
   return (
     <div
-      className={`flex flex-col items-start gap-3 rounded-lg border border-dashed border-line-strong bg-surface/60 ${
+      className={`flex flex-col items-start gap-3 rounded-[4px] border border-dashed border-line-strong bg-surface/60 ${
         compact ? "px-5 py-6" : "px-6 py-10 sm:px-10"
       }`}
     >
       {Icon && (
-        <span className="flex h-10 w-10 items-center justify-center rounded-md bg-canvas text-ink-3">
+        <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-ink-3">
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
       )}
@@ -37,7 +37,7 @@ export function EmptyState({ icon: Icon, title, children, action, compact = fals
 
 export function ErrorState({ title = "Something went wrong", error, onRetry, retrying = false, children }) {
   return (
-    <div role="alert" className="flex flex-col items-start gap-3 rounded-lg border border-danger/25 bg-danger-soft px-6 py-8 sm:px-8">
+    <div role="alert" className="flex flex-col items-start gap-3 rounded-[4px] border border-danger/25 bg-danger-soft px-6 py-8 sm:px-8">
       <span className="flex h-10 w-10 items-center justify-center rounded-md bg-surface text-danger">
         <AlertTriangle className="h-5 w-5" aria-hidden="true" />
       </span>

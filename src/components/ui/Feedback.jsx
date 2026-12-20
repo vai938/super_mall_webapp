@@ -56,10 +56,10 @@ export function FeedbackProvider({ children }) {
             <div
               key={t.id}
               role={t.tone === "error" ? "alert" : "status"}
-              className="pointer-events-auto flex w-full max-w-md animate-toast-in items-start gap-3 rounded-lg bg-ink px-4 py-3 text-sm text-white shadow-lift"
+              className="pointer-events-auto flex w-full max-w-md animate-toast-in items-start gap-3 rounded-[4px] bg-navy px-4 py-3 text-sm text-white shadow-lift"
             >
               <Icon
-                className={`mt-0.5 h-4 w-4 shrink-0 ${t.tone === "error" ? "text-[#FF9C8F]" : "text-signal"}`}
+                className={`mt-0.5 h-4 w-4 shrink-0 ${t.tone === "error" ? "text-[#FF9C8F]" : "text-brass"}`}
                 aria-hidden="true"
               />
               <p className="flex-1 leading-snug">{t.message}</p>

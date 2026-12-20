@@ -7,6 +7,8 @@ export default defineConfig({
     port: 3000,
   },
   build: {
+    // three.js (~140 kB gzipped) is only in the lazily loaded MallScene chunk.
+    chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
         manualChunks: {
