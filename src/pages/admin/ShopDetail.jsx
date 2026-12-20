@@ -321,7 +321,7 @@ export default function ShopDetail() {
       />
 
       {error && (
-        <p role="status" className="mb-6 rounded-md border border-signal/70 bg-signal-soft px-4 py-3 text-sm">
+        <p role="status" className="mb-6 rounded-md border border-brass/70 bg-brass-soft px-4 py-3 text-sm">
           The latest version of this shop couldn&apos;t be loaded: {error.message} The details below may be out of date.
         </p>
       )}

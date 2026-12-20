@@ -6,7 +6,12 @@ import { LevelMark, OfferStatus, UnitPlate } from "../../components/ui/Signage";
 import { EmptyState } from "../../components/ui/States";
 
 function Best({ children }) {
-  return <span className="mt-1 inline-block rounded-plate bg-signal px-1.5 py-0.5 text-xs font-bold text-ink">{children}</span>;
+  return (
+    <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-brass-deep">
+      <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-brass" />
+      {children}
+    </span>
+  );
 }
 
 export default function CompareView({ offers, compareIds, onToggleCompare, onClear, onOpenShop }) {
@@ -42,14 +47,14 @@ export default function CompareView({ offers, compareIds, onToggleCompare, onCle
       label: "Offer price",
       render: (o) => (
         <>
-          <span className="block font-display text-2xl font-bold leading-none num">{formatPrice(o.offerDiscountPrice)}</span>
+          <span className="figure block text-[2.1rem] num">{formatPrice(o.offerDiscountPrice)}</span>
           {lowest !== null && o.price === lowest && <Best>Lowest price</Best>}
         </>
       ),
     },
     {
       label: "Regular price",
-      render: (o) => <span className="text-ink-2 num">{formatPrice(o.offerOriginalPrice)}</span>,
+      render: (o) => <s className="text-ink-3 decoration-ink/40 num">{formatPrice(o.offerOriginalPrice)}</s>,
     },
     {
       label: "You save",
@@ -129,16 +134,19 @@ export default function CompareView({ offers, compareIds, onToggleCompare, onCle
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-line bg-surface" tabIndex={0} role="region" aria-label="Offer comparison table, scrolls sideways">
+      <div className="overflow-x-auto rounded-[4px] border border-line bg-surface shadow-panel" tabIndex={0} role="region" aria-label="Offer comparison table, scrolls sideways">
         <table className="w-full min-w-[560px] sm:min-w-[640px] border-collapse text-left text-[0.9375rem]">
           <caption className="sr-only">Side-by-side comparison of the selected offers</caption>
           <thead>
             <tr>
-              <td className="sticky left-0 z-10 w-24 border-b border-r border-line bg-surface sm:w-36" />
+              <td className="sticky left-0 z-10 w-24 border-b border-r border-line bg-canvas/60 px-3 py-4 align-bottom text-xs font-semibold text-ink-3 backdrop-blur sm:w-40 sm:px-5">
+                Specification
+              </td>
               {selected.map((o) => (
-                <th key={o.key} scope="col" className="min-w-[180px] border-b border-line px-3 py-4 align-top font-normal sm:min-w-[200px] sm:px-4">
+                <th key={o.key} scope="col" className="relative min-w-[180px] border-b border-ink/20 px-3 pb-4 pt-5 align-top font-normal sm:min-w-[210px] sm:px-5">
+                  <span aria-hidden="true" className="absolute inset-x-3 top-0 h-[2px] bg-brass sm:inset-x-5" />
                   <div className="flex items-start justify-between gap-2">
-                    <span className="font-display text-lg font-bold leading-snug text-ink">{o.offerName}</span>
+                    <span className="font-display text-[1.2rem] font-[700] leading-snug text-ink">{o.offerName}</span>
                     <button
                       type="button"
                       onClick={() => onToggleCompare(o.key)}
@@ -158,12 +166,12 @@ export default function CompareView({ offers, compareIds, onToggleCompare, onCle
               <tr key={row.label} className="border-b border-line last:border-b-0">
                 <th
                   scope="row"
-                  className="sticky left-0 z-10 w-24 border-r border-line bg-canvas px-3 py-3 align-top text-[0.8125rem] font-semibold text-ink-2 sm:w-36 sm:px-4 sm:text-sm"
+                  className="sticky left-0 z-10 w-24 border-r border-line bg-[#F3F1EC] px-3 py-3.5 align-top text-[0.8125rem] font-semibold text-ink-2 sm:w-40 sm:px-5 sm:text-sm"
                 >
                   {row.label}
                 </th>
                 {selected.map((o) => (
-                  <td key={o.key} className="px-3 py-3 align-top sm:px-4">
+                  <td key={o.key} className="px-3 py-3.5 align-top sm:px-5">
                     {row.render(o)}
                   </td>
                 ))}

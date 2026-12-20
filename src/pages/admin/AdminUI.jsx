@@ -44,7 +44,7 @@ export function PageHeader({ title, description, actions, breadcrumb, leading })
         <div className="flex min-w-0 items-start gap-4">
           {leading}
           <div className="min-w-0">
-            <h1 className="font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">{title}</h1>
+            <h1 className="font-display text-[2rem] font-[720] tracking-[-0.02em] sm:text-[2.6rem]">{title}</h1>
             {description && <div className="mt-1.5 max-w-2xl text-ink-3">{description}</div>}
           </div>
         </div>
@@ -59,7 +59,7 @@ export function SectionTitle({ id, title, description, action }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-line px-5 py-4 sm:px-6">
       <div>
-        <h2 id={id} className="text-xl font-bold">
+        <h2 id={id} className="text-[1.3rem] font-[700]">
           {title}
         </h2>
         {description && <p className="mt-0.5 text-sm text-ink-3">{description}</p>}
@@ -79,7 +79,7 @@ export function StaleNotice({ shopsState }) {
   return (
     <div
       role="status"
-      className="mb-6 flex flex-col gap-3 rounded-lg border border-signal/70 bg-signal-soft px-4 py-3 text-sm sm:flex-row sm:items-center"
+      className="mb-6 flex flex-col gap-3 rounded-lg border border-brass/70 bg-brass-soft px-4 py-3 text-sm sm:flex-row sm:items-center"
     >
       <CloudOff className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
       <p className="flex-1 leading-snug">
@@ -101,9 +101,9 @@ export function StatStrip({ items, label, className = "" }) {
     <section aria-label={label} className={`panel overflow-hidden ${className}`}>
       <dl className="grid grid-cols-2 gap-px bg-line sm:grid-cols-3 xl:grid-flow-col xl:auto-cols-fr xl:grid-cols-none">
         {items.map((item) => (
-          <div key={item.label} className="flex flex-col bg-surface px-5 py-4">
+          <div key={item.label} className="flex flex-col gap-1.5 bg-surface px-5 py-5">
             <dt className="text-sm font-medium text-ink-3">{item.label}</dt>
-            <dd className="order-first font-display text-3xl font-bold leading-tight text-ink num">{item.value}</dd>
+            <dd className="figure order-first text-[2.4rem] leading-none num">{item.value}</dd>
             {item.hint && <dd className="mt-0.5 text-[0.8125rem] leading-snug text-ink-3">{item.hint}</dd>}
           </div>
         ))}

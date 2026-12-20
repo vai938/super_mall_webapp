@@ -51,7 +51,7 @@ export default function ShopDialog({ shop, onClose, compareIds, onToggleCompare,
               <UnitPlate unit={shop.shopNumber} level={shop.shopFloor} size="lg" />
               <div className="min-w-0">
                 <LevelLabel level={shop.shopFloor} />
-                <h2 id={titleId} className="mt-1 text-2xl font-bold leading-tight sm:text-[1.75rem]">
+                <h2 id={titleId} className="mt-1 text-2xl font-[720] leading-tight tracking-[-0.015em] sm:text-[2rem]">
                   {shop.shopName}
                 </h2>
                 <p className="text-sm text-ink-3">{categoryLabel(shop.shopType)}</p>
@@ -112,7 +112,7 @@ export default function ShopDialog({ shop, onClose, compareIds, onToggleCompare,
                   const key = `${shop.id}:${offer.offerId}`;
                   const percent = getDiscountPercent(offer);
                   return (
-                    <li key={key} className="rounded-lg border border-line p-4">
+                    <li key={key} className="rounded-[4px] border border-line bg-white p-4">
                       <div className="flex flex-wrap items-center gap-2">
                         {percent ? <span className="tag-offer num">{percent}% off</span> : null}
                         <OfferStatus offer={offer} />
@@ -121,7 +121,7 @@ export default function ShopDialog({ shop, onClose, compareIds, onToggleCompare,
                       {offer.offerDiscription && <p className="mt-1 text-sm text-ink-2">{offer.offerDiscription}</p>}
                       <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
                         <p>
-                          <span className="font-display text-2xl font-bold num">{formatPrice(offer.offerDiscountPrice)}</span>
+                          <span className="figure text-[2rem] num">{formatPrice(offer.offerDiscountPrice)}</span>
                           {offer.offerOriginalPrice && (
                             <s className="ml-2 text-sm text-ink-3 num">
                               <span className="sr-only">Regular price </span>

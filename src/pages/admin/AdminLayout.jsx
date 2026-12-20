@@ -41,7 +41,7 @@ function NavItems({ onNavigate }) {
             onClick={onNavigate}
             className={({ isActive }) =>
               `relative flex min-h-[44px] items-center gap-3 rounded-md pl-4 pr-3 text-[0.9375rem] font-semibold transition-colors ${
-                isActive ? "bg-ink/[0.04] text-ink" : "text-ink-2 hover:bg-ink/[0.04] hover:text-ink"
+                isActive ? "bg-navy-soft/60 text-navy" : "text-ink-2 hover:bg-ink/[0.04] hover:text-ink"
               }`
             }
           >
@@ -49,9 +49,9 @@ function NavItems({ onNavigate }) {
               <>
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-y-2 left-0 w-[3px] rounded-r-sm ${isActive ? "bg-signal" : "bg-transparent"}`}
+                  className={`absolute inset-y-2 left-0 w-[3px] rounded-r-sm ${isActive ? "bg-brass" : "bg-transparent"}`}
                 />
-                <Icon className={`h-[18px] w-[18px] shrink-0 ${isActive ? "text-ink" : "text-ink-3"}`} aria-hidden="true" />
+                <Icon className={`h-[18px] w-[18px] shrink-0 ${isActive ? "text-navy" : "text-ink-3"}`} aria-hidden="true" />
                 {label}
               </>
             )}
@@ -70,8 +70,8 @@ function SessionCard({ admin }) {
         {admin?.name || "Administrator"}
       </p>
       {admin?.kind === "demo" ? (
-        <p className="mt-1 inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-signal-deep">
-          <span aria-hidden="true" className="h-2 w-2 rounded-[1px] bg-signal" />
+        <p className="mt-1 inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-brass-deep">
+          <span aria-hidden="true" className="h-2 w-2 rounded-[1px] bg-brass" />
           Demo session
         </p>
       ) : (
@@ -163,10 +163,10 @@ export default function AdminLayout() {
   const actionProps = { canRestore, onRestore: handleRestore, restoring, onSignOut: handleSignOut, signingOut };
 
   return (
-    <div className="min-h-dvh bg-canvas lg:grid lg:grid-cols-[260px_minmax(0,1fr)]">
+    <div className="min-h-dvh bg-canvas lg:grid lg:grid-cols-[272px_minmax(0,1fr)]">
       <a
         href="#main"
-        className="sr-only left-3 top-3 z-50 rounded bg-ink px-3 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed"
+        className="sr-only left-3 top-3 z-50 rounded bg-navy px-3 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed"
       >
         Skip to content
       </a>

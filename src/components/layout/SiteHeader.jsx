@@ -21,10 +21,10 @@ export default function SiteHeader() {
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
+    <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-md supports-[backdrop-filter]:bg-surface/80">
       <a
         href="#main"
-        className="sr-only left-3 top-3 z-50 rounded bg-ink px-3 py-2 text-sm font-semibold text-white focus:not-sr-only focus:absolute"
+        className="sr-only left-3 top-3 z-50 rounded bg-navy px-3 py-2 text-sm font-semibold text-white focus:not-sr-only focus:absolute"
       >
         Skip to content
       </a>
@@ -44,7 +44,7 @@ export default function SiteHeader() {
                 className={linkClass(active)}
               >
                 {s.label}
-                {active && <span aria-hidden="true" className="absolute inset-x-3 bottom-0 h-[3px] bg-signal" />}
+                {active && <span aria-hidden="true" className="absolute inset-x-3 bottom-0 h-[2px] bg-brass" />}
               </Link>
             );
           })}
@@ -82,7 +82,7 @@ export default function SiteHeader() {
               to={{ pathname: "/", hash: `#${s.hash}` }}
               aria-current={currentHash === s.hash ? "page" : undefined}
               className={`flex min-h-[48px] items-center border-l-[3px] pl-3 text-base font-semibold ${
-                currentHash === s.hash ? "border-signal text-ink" : "border-transparent text-ink-2"
+                currentHash === s.hash ? "border-brass text-ink" : "border-transparent text-ink-2"
               }`}
             >
               {s.label}

@@ -1,61 +1,69 @@
 /** @type {import('tailwindcss').Config} */
+
+// Vista Square tokens: limestone grounds, navy ink and brass details.
+// Level colours are the mall's wayfinding colours and are shared with the 3D
+// model through src/data/mall.js.
 export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
-        canvas: "#F2F4F6",
-        surface: "#FFFFFF",
+        canvas: "#EEECE7",
+        surface: "#FAF9F6",
         ink: {
-          DEFAULT: "#17202A",
-          2: "#46515E",
-          3: "#5F6B7A",
-          4: "#98A2AE",
+          DEFAULT: "#161C2A",
+          2: "#353C4A",
+          3: "#4C5361",
+          4: "#8D929C",
+        },
+        navy: {
+          DEFAULT: "#1B2A4A",
+          hover: "#25375E",
+          soft: "#E4E7EE",
         },
         line: {
-          DEFAULT: "rgba(23, 32, 42, 0.10)",
-          strong: "rgba(23, 32, 42, 0.18)",
+          DEFAULT: "rgba(22, 28, 42, 0.09)",
+          strong: "rgba(22, 28, 42, 0.17)",
         },
-        signal: {
-          DEFAULT: "#FFC20E",
-          soft: "#FFF3C4",
-          deep: "#7A5800",
+        brass: {
+          DEFAULT: "#B08D57",
+          soft: "#F2EBDD",
+          deep: "#7A5E33",
         },
         level: {
-          1: "#1E7B4F",
-          2: "#1F64A8",
-          3: "#C23B32",
-          4: "#0F7C86",
-          5: "#B0306A",
+          1: "#55705C",
+          2: "#3A5683",
+          3: "#93433F",
+          4: "#86602F",
+          5: "#6C4E71",
         },
-        danger: { DEFAULT: "#B42318", soft: "#FDECEA" },
-        success: { DEFAULT: "#157347", soft: "#E6F4EC" },
+        danger: { DEFAULT: "#A8322A", soft: "#F7E8E5" },
+        success: { DEFAULT: "#2F6A49", soft: "#E6EFE8" },
       },
       fontFamily: {
-        sans: ['"Barlow"', "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
-        display: ['"Barlow Semi Condensed"', '"Barlow"', "system-ui", "sans-serif"],
+        sans: ['"Manrope Variable"', "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
+        display: ['"Bodoni Moda Variable"', '"Didot"', "Georgia", "serif"],
       },
       fontSize: {
         "2xs": ["0.75rem", { lineHeight: "1rem" }],
       },
       boxShadow: {
-        panel: "0 1px 2px rgba(23,32,42,0.04), 0 8px 24px -12px rgba(23,32,42,0.12)",
-        lift: "0 2px 4px rgba(23,32,42,0.06), 0 18px 40px -18px rgba(23,32,42,0.28)",
+        panel: "0 1px 2px rgba(22,28,42,0.04), 0 12px 32px -18px rgba(22,28,42,0.16)",
+        lift: "0 2px 6px rgba(22,28,42,0.06), 0 28px 60px -28px rgba(22,28,42,0.38)",
       },
       borderRadius: {
-        plate: "3px",
+        plate: "2px",
+      },
+      transitionTimingFunction: {
+        weighted: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
       keyframes: {
-        "board-in": {
-          from: { opacity: "0", transform: "translateX(-8px)" },
-          to: { opacity: "1", transform: "translateX(0)" },
-        },
         shimmer: {
           "0%": { backgroundPosition: "-400px 0" },
           "100%": { backgroundPosition: "400px 0" },
         },
         "dialog-in": {
-          from: { opacity: "0", transform: "translateY(12px) scale(0.985)" },
+          from: { opacity: "0", transform: "translateY(14px) scale(0.985)" },
           to: { opacity: "1", transform: "translateY(0) scale(1)" },
         },
         "fade-in": { from: { opacity: "0" }, to: { opacity: "1" } },
@@ -63,13 +71,32 @@ export default {
           from: { opacity: "0", transform: "translateY(8px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        "plan-in": {
+          from: { opacity: "0", transform: "translateY(10px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "plate-drop": {
+          from: { opacity: "0", transform: "translateY(-46px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "leader-draw": {
+          from: { strokeDashoffset: "1" },
+          to: { strokeDashoffset: "0" },
+        },
+        "unit-pulse": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.55" },
+        },
       },
       animation: {
-        "board-in": "board-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both",
         shimmer: "shimmer 1.4s linear infinite",
-        "dialog-in": "dialog-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both",
+        "dialog-in": "dialog-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both",
         "fade-in": "fade-in 180ms ease-out both",
-        "toast-in": "toast-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both",
+        "toast-in": "toast-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both",
+        "plan-in": "plan-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both",
+        "plate-drop": "plate-drop 900ms cubic-bezier(0.22, 1, 0.36, 1) both",
+        "leader-draw": "leader-draw 700ms cubic-bezier(0.22, 1, 0.36, 1) both",
+        "unit-pulse": "unit-pulse 1.6s ease-in-out infinite",
       },
     },
   },

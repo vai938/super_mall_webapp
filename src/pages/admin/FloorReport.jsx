@@ -90,7 +90,7 @@ export default function FloorReport() {
                 aria-pressed={selected}
                 onClick={() => selectLevel(info.number)}
                 className={`relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-lg border bg-surface px-3.5 py-3 text-left transition-colors ${
-                  selected ? "border-ink text-ink" : "border-line text-ink-2 hover:border-line-strong hover:text-ink"
+                  selected ? "border-navy text-navy" : "border-line text-ink-2 hover:border-line-strong hover:text-ink"
                 }`}
               >
                 <LevelMark level={info.number} />

@@ -13,15 +13,17 @@ export const LEVEL_NUMBERS = LEVELS.map((level) => level.number);
 export const getLevel = (number) =>
   LEVELS.find((level) => level.number === Number(number)) || null;
 
+// Wayfinding colours, one per level: sage, harbour, garnet, umber and plum.
+// Kept in step with the `level` colours in tailwind.config.js.
 export const LEVEL_COLORS = {
-  1: "#1E7B4F",
-  2: "#1F64A8",
-  3: "#C23B32",
-  4: "#0F7C86",
-  5: "#B0306A",
+  1: "#55705C",
+  2: "#3A5683",
+  3: "#93433F",
+  4: "#86602F",
+  5: "#6C4E71",
 };
 
-export const levelColor = (number) => LEVEL_COLORS[Number(number)] || "#46515E";
+export const levelColor = (number) => LEVEL_COLORS[Number(number)] || "#3D4556";
 
 export const CATEGORIES = {
   tech: "Technology",

@@ -53,7 +53,7 @@ export default function Dialog({ open, onClose, title, description, children, fo
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
-      className={`m-auto w-[calc(100%-1.5rem)] ${widths[size]} max-h-[calc(100dvh-1.5rem)] overflow-hidden rounded-xl border border-line bg-surface p-0 text-ink shadow-lift backdrop:bg-ink/45 open:animate-dialog-in`}
+      className={`m-auto w-[calc(100%-1.5rem)] ${widths[size]} max-h-[calc(100dvh-1.5rem)] overflow-hidden rounded-[6px] border border-line bg-surface p-0 text-ink shadow-lift backdrop:bg-navy/40 backdrop:backdrop-blur-[2px] open:animate-dialog-in`}
     >
       {open && (
         <div className="flex max-h-[calc(100dvh-1.5rem)] flex-col">

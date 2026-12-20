@@ -10,11 +10,12 @@ Built during my Unified Mentor internship as the "Super Mall Web Application: ma
 
 ### For visitors
 
+- **Interactive mall model.** The home page opens on a 3D model of the five levels (three.js). Point at or tap a level to raise it: the levels above turn translucent so its shops show, and selecting it opens that level in the floor guide. Coloured blocks are shops in the directory; hover one for its name, select it to open the shop. Typing a unit number in the search marks that unit in the model as you type.
 - **Directory** grouped by level, searchable by shop name, owner, product or unit number. Filter by level and category, sort by level (up or down) or name, and switch between list and card layouts.
 - **Quick unit search.** Enter a unit number, a level, or both. A unit opens that shop; a level opens it in the floor guide. Mismatches get a specific answer ("Unit 305 is on level 3, not level 2").
-- **Offers** from every shop, each with a status worked out from its dates (current, starting soon, ended), discount, regular price and availability. Filter by level and status, sort by discount, price or end date.
+- **Offers** from every shop, set as an editorial list with the leading offer featured, each with a status worked out from its dates (current, starting soon, ended), discount, regular price and availability. Filter by level and status, sort by discount, price or end date.
 - **Product comparison.** Pick up to four offers and compare offer price, regular price, saving, dates, availability, what's included and location in one table. The lowest price and biggest discount are marked. The selection is kept between visits.
-- **Floor guide.** Choose a level to see a schematic plan of its units around the concourse, plus the offers running on that level.
+- **Floor guide.** An architectural plan of each level: units either side of the concourse and atrium, shopfronts in the level's colour, offers marked per unit. A small model of the building beside it shows which level you're on; units sit in the same positions as in the 3D model.
 - **Shop details** in an accessible dialog: owner, contact links, all offers, and a "Show on floor guide" shortcut.
 
 ### For the mall office (admin console)
@@ -28,7 +29,8 @@ Built during my Unified Mentor internship as the "Super Mall Web Application: ma
 
 - Loading skeletons, empty states and error states with a retry on every screen. If Firestore can't be reached, the last copy seen in the browser is shown with a notice.
 - Responsive from 390px phones up; keyboard accessible, with visible focus, a skip link, labelled controls and native modal dialogs.
-- Reduced-motion preferences respected. Fonts are self-hosted and the admin console loads on demand.
+- Reduced-motion preferences respected: the model appears in place and levels move without animation. Fonts are self-hosted and the admin console loads on demand.
+- The 3D model is code-split: three.js (about 140 kB gzipped) loads after the page, behind an SVG drawing of the same model that appears straight away. Without WebGL, or if the WebGL context is lost, the SVG version stays and keeps the same interactions. Add `?model=static` to the URL to see it. Frames are only rendered while something moves, and phones get a lighter scene without shadows.
 
 ## Architecture
 
@@ -36,6 +38,8 @@ Built during my Unified Mentor internship as the "Super Mall Web Application: ma
 src/
   App.jsx                 routes; admin screens are lazy-loaded
   pages/home/             public directory: hero, directory, offers, compare, floor guide
+  pages/home/model/       mall model: shared geometry and hit testing (mallModel.js),
+                          SVG drawing (StackDiagram), three.js scene (MallScene, lazy-loaded)
   pages/admin/            admin console screens and route guard
   components/ui/          shared UI: dialog, toasts and confirmations, states, signage elements
   components/layout/      header, footer
@@ -49,7 +53,9 @@ src/
 firestore.rules           security rules (public read, admin-only writes)
 ```
 
-- **Stack:** React 18, Vite 5, React Router 6, Tailwind CSS 3, Firebase 10 (Firestore and Authentication), Zod.
+- **Stack:** React 18, Vite 5, React Router 6, Tailwind CSS 3, three.js, Firebase 10 (Firestore and Authentication), Zod.
+- **Design:** limestone and ivory grounds, navy ink and brass details, with one wayfinding colour per level. Headlines and prices are set in Bodoni Moda, the interface in Manrope, both self-hosted.
+- **Model geometry:** one module lays out the plates and units and defines the camera projection. The WebGL scene, the SVG drawing and the floor plan all read from it, and pointer hit testing is done on the projected shapes, so the 3D and fallback versions behave the same.
 - **Data model:** one Firestore document per shop in the `shops` collection, with its offers embedded as an array (`shopOffer`). Field names are kept from the original version so existing data keeps working.
 - **Data modes:**
   - *Live:* Firebase is configured, so data comes from Firestore.
@@ -119,7 +125,11 @@ The shop list starts empty in a new project. Add shops from the admin console.
 
 Taken from the demo build with the fictional sample data.
 
-![Home page with the level directory](docs/screenshots/home.jpg)
+![Home page with the interactive model of the five levels](docs/screenshots/home.jpg)
+
+| A level raised | Unit search marking unit 302 |
+| --- | --- |
+| ![Level 3 raised, levels above translucent](docs/screenshots/model-level.jpg) | ![Unit 302 marked in the model](docs/screenshots/model-search.jpg) |
 
 | Directory | Offers |
 | --- | --- |
@@ -129,9 +139,11 @@ Taken from the demo build with the fictional sample data.
 | --- | --- |
 | ![Comparison](docs/screenshots/compare.jpg) | ![Floor guide](docs/screenshots/floor-guide.jpg) |
 
-| Admin overview | Mobile |
+| Admin overview | Without WebGL (SVG model) |
 | --- | --- |
-| ![Admin overview](docs/screenshots/admin-overview.jpg) | ![Home page at 390px](docs/screenshots/mobile.png) |
+| ![Admin overview](docs/screenshots/admin-overview.jpg) | ![SVG version of the model](docs/screenshots/model-static.jpg) |
+
+<img src="docs/screenshots/mobile.jpg" alt="Home page at 390px" width="300">
 
 ## Project documents
 
