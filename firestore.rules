@@ -1,0 +1,71 @@
+rules_version = '2';
+
+// Firestore security rules for Vista Square.
+// Not deployed automatically. The project owner deploys them with:
+//   firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // An administrator is a signed-in Firebase Auth user whose uid has a
+    // document in /admins. Those documents are created by the owner in the
+    // Firebase console; clients can never create or change them.
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isOptionalString(data, field, maxSize) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxSize);
+    }
+
+    function validShop(data) {
+      return data.keys().hasAll(['shopNumber', 'shopName', 'shopFloor', 'shopOwnerName', 'shopType'])
+        && data.shopNumber is int && data.shopNumber >= 1 && data.shopNumber <= 999
+        && data.shopFloor is int && data.shopFloor >= 1 && data.shopFloor <= 5
+        && data.shopName is string && data.shopName.size() >= 1 && data.shopName.size() <= 80
+        && data.shopOwnerName is string && data.shopOwnerName.size() >= 1 && data.shopOwnerName.size() <= 80
+        && data.shopType is string && data.shopType.size() <= 30
+        && isOptionalString(data, 'ownerOccupation', 80)
+        && isOptionalString(data, 'contactPhone', 20)
+        && isOptionalString(data, 'email', 120)
+        && isOptionalString(data, 'instagramId', 31)
+        && isOptionalString(data, 'description', 400)
+        // Offers are embedded in the shop document (max 20 per shop).
+        && (!('shopOffer' in data) || (data.shopOffer is list && data.shopOffer.size() <= 20));
+    }
+
+    // Shops, with their offers embedded: public read, admin-only writes.
+    match /shops/{shopId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validShop(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Reserved for standalone offer and product collections.
+    match /offers/{offerId} {
+      allow read: if true;
+      allow write: if isAdmin() && request.resource.data.size() <= 30;
+    }
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin() && request.resource.data.size() <= 30;
+    }
+
+    // A signed-in user may read only their own admin record, so the app can
+    // decide whether to open the console. No listing, no writes.
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // Legacy collection that stored plaintext passwords: no client access.
+    // The owner should delete it from the console.
+    match /admin/{document=**} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,50 +1,93 @@
-// src/App.jsx
-import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
-  Navigate,
-} from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
+import SiteHeader from "./components/layout/SiteHeader";
+import SiteFooter from "./components/layout/SiteFooter";
+import DataNotice from "./components/ui/DataNotice";
+import ErrorBoundary from "./components/ui/ErrorBoundary";
+import { FeedbackProvider } from "./components/ui/Feedback";
+import { LoadingRegion, Skeleton } from "./components/ui/States";
+import { AuthProvider } from "./services/auth";
+import Home from "./pages/home/Home";
+import RequireAdmin from "./pages/admin/RequireAdmin";
 
-import Navbar from "./components/Navbar";
-import Home from "./components/Home";
-import AdminLogin from "./components/ADMIN/AdminLogin";
-import AdminDashboard from "./components/ADMIN/AdminDashboard";
-import AdminError from "./components/ADMIN/AdminError";
-import AdminCreateShop from "./components/ADMIN/AdminCreateShop";
-import AdminListAllShop from "./components/ADMIN/AdminListAllShop";
-import AdminViewShopID from "./components/ADMIN/AdminViewShopID";
-import AdminShopOffer from "./components/ADMIN/AdminShopOffer";
-import AdminMallFloorData from "./components/ADMIN/AdminMallFloorData";
-import AdminMallCategory from "./components/ADMIN/AdminMallCategory";
-import AdminMallShopOwner from "./components/ADMIN/AdminMallShopOwner";
+const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"));
+const AccessDenied = lazy(() => import("./pages/admin/AccessDenied"));
+const AdminLayout = lazy(() => import("./pages/admin/AdminLayout"));
+const Dashboard = lazy(() => import("./pages/admin/Dashboard"));
+const ShopList = lazy(() => import("./pages/admin/ShopList"));
+const ShopForm = lazy(() => import("./pages/admin/ShopForm"));
+const ShopDetail = lazy(() => import("./pages/admin/ShopDetail"));
+const OfferEditor = lazy(() => import("./pages/admin/OfferEditor"));
+const FloorReport = lazy(() => import("./pages/admin/FloorReport"));
+const CategoryReport = lazy(() => import("./pages/admin/CategoryReport"));
+const OwnerRegistry = lazy(() => import("./pages/admin/OwnerRegistry"));
 
-const App = () => {
+function PageFallback() {
   return (
-    <Router>
-      {/* Top Navbar */}
-      <Navbar />
-
-      {/* Main Content Viewport */}
-      <main className="pt-16 min-h-screen">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/admin_login" element={<AdminLogin />} />
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/admin/create_shop" element={<AdminCreateShop />} />
-          <Route path="/admin/edit/:id" element={<AdminCreateShop isEdit={true} />} />
-          <Route path="/admin_error" element={<AdminError />} />
-          <Route path="/admin/list_of_all_shop" element={<AdminListAllShop />} />
-          <Route path="/admin/view/:id" element={<AdminViewShopID />} />
-          <Route path="/admin/view/offer/:id" element={<AdminShopOffer />} />
-          <Route path="/admin/view/floor" element={<AdminMallFloorData />} />
-          <Route path="/admin/view/category" element={<AdminMallCategory />} />
-          <Route path="/admin/view/shop_owner" element={<AdminMallShopOwner />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </main>
-    </Router>
+    <LoadingRegion label="Loading page" className="shell space-y-4 py-12">
+      <Skeleton className="h-9 w-64" />
+      <Skeleton className="h-4 w-96 max-w-full" />
+      <Skeleton className="h-64 w-full" />
+    </LoadingRegion>
   );
-};
+}
 
-export default App;
+function PublicLayout() {
+  const location = useLocation();
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <SiteHeader />
+      <DataNotice />
+      <main id="main" className="flex-1" tabIndex={-1}>
+        <ErrorBoundary resetKey={location.pathname}>
+          <Suspense fallback={<PageFallback />}>
+            <Outlet />
+          </Suspense>
+        </ErrorBoundary>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <FeedbackProvider>
+          <Routes>
+            <Route element={<PublicLayout />}>
+              <Route path="/" element={<Home />} />
+              <Route path="/admin_login" element={<AdminLogin />} />
+              <Route path="/admin_error" element={<AccessDenied />} />
+            </Route>
+
+            <Route
+              path="/admin"
+              element={
+                <RequireAdmin>
+                  <Suspense fallback={<PageFallback />}>
+                    <AdminLayout />
+                  </Suspense>
+                </RequireAdmin>
+              }
+            >
+              <Route index element={<Dashboard />} />
+              <Route path="create_shop" element={<ShopForm />} />
+              <Route path="edit/:id" element={<ShopForm isEdit />} />
+              <Route path="list_of_all_shop" element={<ShopList />} />
+              <Route path="view/floor" element={<FloorReport />} />
+              <Route path="view/category" element={<CategoryReport />} />
+              <Route path="view/shop_owner" element={<OwnerRegistry />} />
+              <Route path="view/offer/:id" element={<OfferEditor />} />
+              <Route path="view/:id" element={<ShopDetail />} />
+              <Route path="*" element={<Navigate to="/admin" replace />} />
+            </Route>
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </FeedbackProvider>
+      </AuthProvider>
+    </BrowserRouter>
+  );
+}
