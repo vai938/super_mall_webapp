@@ -1,0 +1,227 @@
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow/700.css";
+@import "@fontsource/barlow-semi-condensed/600.css";
+@import "@fontsource/barlow-semi-condensed/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+    scroll-padding-top: 4rem;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+    font-feature-settings: "tnum" 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-signal text-ink;
+  }
+
+  /* One focus style everywhere: an ink outline with a signage-yellow halo. */
+  :focus-visible {
+    outline: 2px solid #17202a;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px rgba(255, 194, 14, 0.55);
+    border-radius: 4px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .panel {
+    @apply rounded-lg border border-line bg-surface;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex min-h-[40px] select-none items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 text-sm font-semibold;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease,
+      transform 120ms ease,
+      box-shadow 160ms ease;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+  .btn-sm {
+    @apply min-h-[34px] px-3 text-[0.8125rem];
+  }
+  .btn-primary {
+    @apply bg-ink text-white hover:bg-[#2A3542];
+  }
+  .btn-secondary {
+    @apply border border-line-strong bg-surface text-ink hover:border-ink/40 hover:bg-canvas;
+  }
+  .btn-ghost {
+    @apply text-ink-2 hover:bg-ink/[0.06] hover:text-ink;
+  }
+  .btn-signal {
+    @apply bg-signal text-ink hover:bg-[#F2B600];
+  }
+  .btn-danger {
+    @apply bg-danger text-white hover:bg-[#93190F];
+  }
+  .btn-danger-quiet {
+    @apply border border-danger/25 bg-surface text-danger hover:bg-danger-soft;
+  }
+  .icon-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-md text-ink-2 hover:bg-ink/[0.06] hover:text-ink;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  /* Form controls */
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+  .field-hint {
+    @apply mt-1.5 text-[0.8125rem] leading-snug text-ink-3;
+  }
+  .field-error {
+    @apply mt-1.5 text-[0.8125rem] font-medium leading-snug text-danger;
+  }
+  .input {
+    @apply block min-h-[42px] w-full rounded-md border border-line-strong bg-surface px-3 text-[0.9375rem] text-ink placeholder:text-ink-4;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .input:hover {
+    @apply border-ink/35;
+  }
+  .input:focus {
+    @apply border-ink outline-none;
+    box-shadow: 0 0 0 3px rgba(255, 194, 14, 0.55);
+  }
+  .input[aria-invalid="true"] {
+    @apply border-danger;
+  }
+  textarea.input {
+    @apply py-2.5;
+    line-height: 1.5;
+  }
+  select.input {
+    @apply appearance-none pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2346515E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+  }
+
+  /* Unit number plate: the signage element used across the app. */
+  .plate {
+    @apply inline-flex items-center justify-center rounded-plate bg-ink font-display font-bold text-white;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+
+  /* Offer tag: signage yellow is reserved for offers and attention. */
+  .tag-offer {
+    @apply inline-flex items-center gap-1 rounded-plate bg-signal px-1.5 py-0.5 text-[0.8125rem] font-bold leading-none text-ink;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface px-3 py-1 text-sm font-medium text-ink-2;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .chip:hover {
+    @apply border-ink/40 text-ink;
+  }
+  .chip[aria-pressed="true"],
+  .chip[aria-current="true"] {
+    @apply border-ink bg-ink text-white;
+  }
+
+  .skeleton {
+    @apply rounded bg-ink/[0.07];
+    background-image: linear-gradient(90deg, transparent 0, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+    background-size: 400px 100%;
+    background-repeat: no-repeat;
+    animation: shimmer 1.4s linear infinite;
+  }
+
+  .data-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+  .data-table thead th {
+    @apply whitespace-nowrap border-b border-line-strong bg-canvas/70 px-4 py-2.5 text-[0.8125rem] font-semibold text-ink-2;
+  }
+  .data-table tbody td {
+    @apply border-b border-line px-4 py-3 align-middle;
+  }
+  .data-table tbody th {
+    @apply border-b border-line px-4 py-3 text-left align-middle font-normal;
+  }
+  .data-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .data-table tbody tr {
+    transition: background-color 120ms ease;
+  }
+  .data-table tbody tr:hover {
+    @apply bg-canvas/60;
+  }
+
+  .link {
+    @apply font-semibold text-ink underline decoration-ink/30 underline-offset-[3px] hover:decoration-ink;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
